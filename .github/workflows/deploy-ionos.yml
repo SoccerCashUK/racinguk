@@ -24,4 +24,3 @@ jobs:
           delete_remote_files: false
           # Switch back to SFTP ONLY
           sftp_only: true
-          # REMOVE the rsyncArgs completely
