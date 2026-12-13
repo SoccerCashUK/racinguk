@@ -28,4 +28,4 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y lftp
           
           # Connect via SFTP and mirror only files with different sizes
-          lftp -c "set sftp:auto-confirm yes; open -u $SFTP_USER,$SFTP_PASS sftp://access-5018525573.webspace-host.com; mirror -R --size-only --verbose ./ /races/"
+          lftp -c "set sftp:auto-confirm yes; open -u $SFTP_USER,$SFTP_PASS sftp://access-5018525573.webspace-host.com; mirror -R --ignore-time --verbose ./ /races/"
