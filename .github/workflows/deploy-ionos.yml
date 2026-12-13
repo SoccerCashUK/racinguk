@@ -1,4 +1,4 @@
-name: Deploy to IONOS via FTPS
+name: Deploy to IONOS via SFTP
 
 on:
   push:
@@ -6,10 +6,8 @@ on:
       - main 
   workflow_dispatch:
   schedule:
-    # Runs every 30 minutes
     - cron: '*/30 * * * *'
 
-# Prevents multiple runs from overlapping if one takes a long time
 concurrency:
   group: deploy-to-ionos
   cancel-in-progress: false
@@ -24,11 +22,11 @@ jobs:
       - name: Deploy changed files to IONOS
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          server: ${{ secrets.SFTP_SERVER }}
+          # The protocol is now part of the server URL
+          server: sftp://${{ secrets.SFTP_SERVER }}
           username: ${{ secrets.SFTP_USERNAME }}
           password: ${{ secrets.SFTP_PASSWORD }}
-          port: 21
-          protocol: ftps
+          # Port and protocol inputs are removed
           local-dir: ./
           server-dir: /races/
           exclude: |
