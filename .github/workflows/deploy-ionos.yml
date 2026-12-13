@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main 
+  workflow_dispatch:
 
 jobs:
   deploy:
@@ -12,15 +13,17 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Deploy files to IONOS
-        uses: wlixcc/SFTP-Deploy-Action@v1.2.6
+      - name: Deploy changed files to IONOS
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.SFTP_SERVER }}
           username: ${{ secrets.SFTP_USERNAME }}
           password: ${{ secrets.SFTP_PASSWORD }}
           port: 22
-          local_path: './*'
-          remote_path: '/races'
-          delete_remote_files: false
-          # Switch back to SFTP ONLY
-          sftp_only: true
+          protocol: sftp
+          local-dir: ./
+          server-dir: /races/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
