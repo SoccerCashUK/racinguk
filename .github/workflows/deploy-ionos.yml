@@ -24,7 +24,7 @@ jobs:
           SFTP_USER: ${{ secrets.SFTP_USERNAME }}
           SFTP_PASS: ${{ secrets.SFTP_PASSWORD }}
         run: |
-          # Install lftp
+          # Install lft
           sudo apt-get update -qq && sudo apt-get install -y lftp
           
           # Connect via SFTP and mirror only files with different sizes
